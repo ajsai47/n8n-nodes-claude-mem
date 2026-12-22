@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-claude-mem",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n Community Node providing persistent Claude-Mem AI Agent memory over HTTP and Streamable-HTTP MCP",
   "keywords": [
     "n8n-community-node-package",
