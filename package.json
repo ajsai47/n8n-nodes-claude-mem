@@ -18,7 +18,8 @@
     "url": "git+https://github.com/ajsai47/n8n-nodes-claude-mem.git"
   },
   "author": {
-    "name": "Claude-Mem Contributors"
+    "name": "ajsai47",
+    "email": "aj@aicollective.com"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
