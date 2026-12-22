@@ -1,0 +1,61 @@
+{
+  "name": "n8n-nodes-claude-mem",
+  "version": "0.1.0",
+  "description": "n8n Community Node providing persistent Claude-Mem AI Agent memory over HTTP and Streamable-HTTP MCP",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "ai",
+    "memory",
+    "claude-mem",
+    "langchain",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/thedotmack/claude-mem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajsai47/n8n-nodes-claude-mem.git"
+  },
+  "author": {
+    "name": "Claude-Mem Contributors"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ClaudeMemApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ClaudeMemMemory/ClaudeMemMemory.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "engines": {
+    "node": ">=20.15.0"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3.0 <2.0.0",
+    "n8n-workflow": ">=1.70.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^0.3.42",
+    "@types/node": "^22.10.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
