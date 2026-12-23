@@ -41,8 +41,9 @@ export class ClaudeMemMemory implements INodeType {
 		icon: 'file:claudemem.svg',
 		group: ['transform'],
 		version: 1,
+		subtitle: '={{$parameter["project"]}}',
 		description:
-			'Persistent AI Agent memory backed by Claude-Mem over HTTP or Streamable-HTTP MCP (survives restarts, zero external embedding API key required)',
+			'Persistent AI Agent memory backed by the Claude-Mem HTTP REST API (survives restarts, zero external embedding API key required)',
 		defaults: {
 			name: 'Claude-Mem Memory',
 		},
@@ -186,8 +187,6 @@ export class ClaudeMemMemory implements INodeType {
 
 		const client = new ClaudeMemClient({
 			baseUrl: credentials.baseUrl,
-			transport: credentials.transport ?? 'http',
-			mcpPath: credentials.mcpPath,
 			apiToken: credentials.apiToken,
 			requestTimeoutMs: credentials.requestTimeoutMs,
 			allowInsecureHttp: credentials.allowInsecureHttp,

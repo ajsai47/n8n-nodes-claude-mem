@@ -10,7 +10,6 @@ export {
 export {
 	ClaudeMemClient,
 	type ClaudeMemClientConfig,
-	type ClaudeMemTransport,
 	type ObservationRecord,
 } from './nodes/ClaudeMemMemory/ClaudeMemClient';
 export {

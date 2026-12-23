@@ -1,13 +1,11 @@
 # n8n-nodes-claude-mem
 
-n8n Community Node providing persistent AI Agent memory backed by Claude-Mem over HTTP Worker REST API or Streamable-HTTP MCP.
+n8n Community Node providing persistent AI Agent memory backed by the [Claude-Mem](https://github.com/thedotmack/claude-mem) HTTP Worker REST API.
 
 ## Features
 
 - **Persistent across n8n restarts**: Stores durable project decisions, standing rules, and preferences in a Claude-Mem worker (tested with `claude-mem@17.18.1`) rather than an ephemeral in-memory buffer.
-- **Two transports**:
-  - **HTTP Worker REST API** (`http://127.0.0.1:37700` by default)
-  - **Streamable HTTP MCP** (`/mcp` JSON-RPC 2.0 over HTTP/SSE for Docker/Cloud HTTP-only setups)
+- **Native HTTP Worker REST API**: Connects directly to `/api/health`, `/api/memory/save`, `/api/search`, `/api/observations`, and `/api/observations/batch` (`http://127.0.0.1:37700` by default).
 - **Zero external embedding API key required**: Standing-rule recall, stale-fact suppression, and entity disambiguation run locally on the Claude-Mem worker.
 - **Strict security posture**: Zero runtime dependencies, bounded response sizes, HTTPS enforcement for non-loopback hosts unless explicitly opted in, and password-masked optional Bearer token authentication.
 

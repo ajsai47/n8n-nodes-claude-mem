@@ -12,7 +12,7 @@ function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, 
 }
 
 describe('ClaudeMemClient', () => {
-	it('sends HTTP REST save, search, list, and health requests with optional Bearer auth', async () => {
+	it('sends HTTP REST save, search, list, batch, and health requests with optional Bearer auth', async () => {
 		const calls: Array<{ url: string; method?: string; headers?: HeadersInit; body?: string }> = [];
 		const mockFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
 			const url = String(input);
@@ -34,12 +34,16 @@ describe('ClaudeMemClient', () => {
 					observations: [{ id: 42, project: 'demo', title: 'n8n_fact:atlas:database', text: 'Atlas uses DuckDB' }],
 				});
 			}
+			if (url.endsWith('/api/observations/batch')) {
+				return jsonResponse({
+					observations: [{ id: 42, project: 'demo', title: 'n8n_fact:atlas:database', text: 'Atlas uses DuckDB' }],
+				});
+			}
 			return jsonResponse({ error: 'not found' }, 404);
 		}) as unknown as typeof fetch;
 
 		const client = new ClaudeMemClient({
 			baseUrl: 'http://127.0.0.1:37700/',
-			transport: 'http',
 			apiToken: 'tok-test-123',
 			fetchImpl: mockFetch,
 		});
@@ -57,63 +61,30 @@ describe('ClaudeMemClient', () => {
 		const listed = await client.listObservations('demo', 25);
 		expect(listed).toHaveLength(1);
 
-		// Verify Bearer token attached to every call
+		const batched = await client.getObservationsByIds([42]);
+		expect(batched).toHaveLength(1);
+
 		for (const call of calls) {
 			const hdrs = call.headers as Record<string, string>;
 			expect(hdrs.Authorization).toBe('Bearer tok-test-123');
 		}
 	});
 
-	it('supports Streamable-HTTP MCP transport with SSE responses and mcp-session-id tracking', async () => {
-		const seenSessionIds: Array<string | undefined> = [];
-		const mockFetch = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
-			const hdrs = init?.headers as Record<string, string>;
-			seenSessionIds.push(hdrs['mcp-session-id']);
-			const body = JSON.parse(String(init?.body)) as { id: number; method: string };
+	it('refuses plaintext HTTP to non-loopback hosts unless allowInsecureHttp is enabled', () => {
+		expect(
+			() =>
+				new ClaudeMemClient({
+					baseUrl: 'http://memory.internal:37700',
+				}),
+		).toThrow(/refusing plaintext HTTP/i);
 
-			if (body.method === 'initialize') {
-				return jsonResponse(
-					{ jsonrpc: '2.0', id: body.id, result: { protocolVersion: '2025-03-26' } },
-					200,
-					{ 'mcp-session-id': 'sess-abc-123' },
-				);
-			}
-			// Return SSE stream for tools/call
-			const sse = [
-				'event: message',
-				`data: ${JSON.stringify({
-					jsonrpc: '2.0',
-					id: body.id,
-					result: {
-						content: [
-							{
-								type: 'text',
-								text: JSON.stringify({
-									observations: [{ id: 7, title: 'n8n_fact:nova-api:port', text: 'nova-api listens on port 8081' }],
-								}),
-							},
-						],
-					},
-				})}`,
-				'',
-			].join('\n');
-			return new Response(sse, {
-				status: 200,
-				headers: { 'content-type': 'text/event-stream' },
-			});
-		}) as unknown as typeof fetch;
-
-		const client = new ClaudeMemClient({
-			baseUrl: 'http://127.0.0.1:37700',
-			transport: 'streamableHttp',
-			mcpPath: '/mcp',
-			fetchImpl: mockFetch,
-		});
-
-		const results = await client.search({ project: 'demo', query: 'nova-api', limit: 5 });
-		expect(results).toHaveLength(1);
-		expect(results[0].id).toBe(7);
-		expect(seenSessionIds).toEqual([undefined, 'sess-abc-123']);
+		expect(
+			() =>
+				new ClaudeMemClient({
+					baseUrl: 'http://memory.internal:37700',
+					allowInsecureHttp: true,
+				}),
+		).not.toThrow();
 	});
 
 	it('enforces bounded response size limit', async () => {
