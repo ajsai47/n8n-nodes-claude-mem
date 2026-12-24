@@ -6,7 +6,7 @@ import { ClaudeMemMemory } from '../nodes/ClaudeMemMemory/ClaudeMemMemory.node';
 function createMockSupplyDataContext(params: Record<string, unknown>, evaluatedSessionId?: unknown) {
 	return {
 		getCredentials: vi.fn().mockResolvedValue({
-			baseUrl: 'http://127.0.0.1:37700',
+			baseUrl: 'http://127.0.0.1:37777',
 			transport: 'http',
 			apiToken: '',
 			requestTimeoutMs: 5000,

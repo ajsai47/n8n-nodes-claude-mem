@@ -52,7 +52,7 @@ describe('ClaudeMemChatMemory', () => {
 		const backend = createFakeClaudeMemFetch();
 		const makeMemory = (currentQuery?: string) =>
 			new ClaudeMemChatMemory({
-				client: new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37700', fetchImpl: backend.fetchImpl }),
+				client: new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37777', fetchImpl: backend.fetchImpl }),
 				project: 'wf-ops',
 				sessionId: 'sess-1',
 				contextWindowLength: 2,
@@ -83,7 +83,7 @@ describe('ClaudeMemChatMemory', () => {
 
 	it('supersedes older facts and suppresses stale values on recall', async () => {
 		const backend = createFakeClaudeMemFetch();
-		const client = new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37700', fetchImpl: backend.fetchImpl });
+		const client = new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37777', fetchImpl: backend.fetchImpl });
 
 		const mem = new ClaudeMemChatMemory({
 			client,
@@ -110,7 +110,7 @@ describe('ClaudeMemChatMemory', () => {
 
 	it('disambiguates similar project entities without cross-entity bleed', async () => {
 		const backend = createFakeClaudeMemFetch();
-		const client = new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37700', fetchImpl: backend.fetchImpl });
+		const client = new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37777', fetchImpl: backend.fetchImpl });
 
 		const mem = new ClaudeMemChatMemory({
 			client,
@@ -138,7 +138,7 @@ describe('ClaudeMemChatMemory', () => {
 
 	it('preserves tool-call message pairs and strips orphaned tool messages on trim', async () => {
 		const backend = createFakeClaudeMemFetch();
-		const client = new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37700', fetchImpl: backend.fetchImpl });
+		const client = new ClaudeMemClient({ baseUrl: 'http://127.0.0.1:37777', fetchImpl: backend.fetchImpl });
 
 		const mem = new ClaudeMemChatMemory({
 			client,

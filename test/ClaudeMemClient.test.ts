@@ -43,7 +43,7 @@ describe('ClaudeMemClient', () => {
 		}) as unknown as typeof fetch;
 
 		const client = new ClaudeMemClient({
-			baseUrl: 'http://127.0.0.1:37700/',
+			baseUrl: 'http://127.0.0.1:37777/',
 			apiToken: 'tok-test-123',
 			fetchImpl: mockFetch,
 		});
@@ -74,14 +74,14 @@ describe('ClaudeMemClient', () => {
 		expect(
 			() =>
 				new ClaudeMemClient({
-					baseUrl: 'http://memory.internal:37700',
+					baseUrl: 'http://memory.internal:37777',
 				}),
 		).toThrow(/refusing plaintext HTTP/i);
 
 		expect(
 			() =>
 				new ClaudeMemClient({
-					baseUrl: 'http://memory.internal:37700',
+					baseUrl: 'http://memory.internal:37777',
 					allowInsecureHttp: true,
 				}),
 		).not.toThrow();
@@ -92,7 +92,7 @@ describe('ClaudeMemClient', () => {
 		const mockFetch = vi.fn(async () => new Response(bigBody, { status: 200 })) as unknown as typeof fetch;
 
 		const client = new ClaudeMemClient({
-			baseUrl: 'http://127.0.0.1:37700',
+			baseUrl: 'http://127.0.0.1:37777',
 			maxResponseBytes: 512,
 			fetchImpl: mockFetch,
 		});

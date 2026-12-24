@@ -27,9 +27,9 @@ export class ClaudeMemApi implements ICredentialType {
 			displayName: 'Base URL',
 			name: 'baseUrl',
 			type: 'string',
-			default: 'http://127.0.0.1:37700',
+			default: 'http://127.0.0.1:37777',
 			required: true,
-			placeholder: 'http://127.0.0.1:37700',
+			placeholder: 'http://127.0.0.1:37777',
 			description:
 				'HTTP endpoint of the local or sidecar Claude-Mem worker REST API (no external embedding API key required). Plaintext HTTP is only accepted for loopback endpoints unless you enable Allow Insecure HTTP below — use HTTPS for any remote host',
 		},
