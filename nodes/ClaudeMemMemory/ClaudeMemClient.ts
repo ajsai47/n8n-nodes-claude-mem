@@ -126,6 +126,7 @@ export class ClaudeMemClient {
 	): Promise<string> {
 		const headers: Record<string, string> = {
 			Accept: 'application/json',
+			'User-Agent': 'claude-mem-n8n/0.1.5',
 		};
 		if (body !== undefined) {
 			headers['Content-Type'] = 'application/json';
